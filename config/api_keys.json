@@ -1,0 +1,26 @@
+{
+  "d3279ce462083c09c2cbff0cc36491a9c03be0925eae286efb848fb3c30e424e": {
+    "key_id": "k_d3279ce4",
+    "team": "hr",
+    "active": true,
+    "label": "hr_key"
+  },
+  "5e5258b36361e26c54825ac9fe1f5447df9a8b5fa5ebbeaec3aa19b359c43048": {
+    "key_id": "k_5e5258b3",
+    "team": "finance",
+    "active": true,
+    "label": "finance_key"
+  },
+  "8f0fcab098872929406b85503c0ff16686a4ac477af324c88508520f4bce20f4": {
+    "key_id": "k_8f0fcab0",
+    "team": "general",
+    "active": true,
+    "label": "general_key"
+  },
+  "3ce04257d0bf54e412dc0f81faba7678cc8eafd5e298274078871cbdb9bd4d1f": {
+    "key_id": "k_3ce04257",
+    "team": "general",
+    "active": false,
+    "label": "revoked_key (revoked)"
+  }
+}
