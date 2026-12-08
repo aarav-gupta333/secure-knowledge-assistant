@@ -28,7 +28,7 @@ services:
   mcp:
     build: .
     profiles: ["mcp"]
-    command: node dist/src/mcp-server.js
+    command: node dist/src/mcp/server.js
     env_file: .env
     environment:
       SKA_API_KEY: ${SKA_API_KEY:-general_key}

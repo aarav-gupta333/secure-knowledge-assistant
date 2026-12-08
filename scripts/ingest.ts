@@ -6,9 +6,9 @@
  */
 import { parseArgs } from "node:util";
 
-import { settings, type ChunkLevel } from "../src/config.js";
-import { buildChunks } from "../src/ingest.js";
-import { VectorStore } from "../src/store.js";
+import { settings, type ChunkLevel } from "../src/core/config.js";
+import { buildChunks } from "../src/retrieval/ingest.js";
+import { VectorStore } from "../src/retrieval/store.js";
 
 const { values } = parseArgs({
   options: {

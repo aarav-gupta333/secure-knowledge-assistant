@@ -17,13 +17,13 @@ import { parseArgs } from "node:util";
 import YAML from "yaml";
 
 import { run as runAgent } from "../src/agent/graph.js";
-import { resolveIdentity } from "../src/auth.js";
-import { ROOT } from "../src/config.js";
-import { I_DONT_KNOW } from "../src/constants.js";
-import { getEmbedder } from "../src/embeddings.js";
-import { getReasoner } from "../src/reasoner.js";
-import { getReranker, search } from "../src/retriever.js";
-import { toCitation, type Citation } from "../src/types.js";
+import { resolveIdentity } from "../src/access/auth.js";
+import { ROOT } from "../src/core/config.js";
+import { I_DONT_KNOW } from "../src/core/constants.js";
+import { getEmbedder } from "../src/retrieval/embeddings.js";
+import { getReasoner } from "../src/agent/reasoner.js";
+import { getReranker, search } from "../src/retrieval/retriever.js";
+import { toCitation, type Citation } from "../src/core/types.js";
 
 interface Question {
   id: number;

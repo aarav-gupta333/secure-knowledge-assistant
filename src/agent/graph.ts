@@ -11,7 +11,7 @@
  */
 import { END, START, StateGraph } from "@langchain/langgraph";
 
-import type { Citation, Identity } from "../types.js";
+import type { Citation, Identity } from "../core/types.js";
 import * as nodes from "./nodes.js";
 import { AgentState } from "./state.js";
 

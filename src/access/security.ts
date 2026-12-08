@@ -5,7 +5,7 @@
  * already return identical payloads; this pads short responses to a fixed floor
  * so the lookup itself cannot be timed either.
  */
-import { settings } from "./config.js";
+import { settings } from "../core/config.js";
 
 const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
 

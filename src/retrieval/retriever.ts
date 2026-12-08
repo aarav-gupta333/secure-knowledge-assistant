@@ -1,9 +1,9 @@
 /** Permission-aware retrieval: filtered search -> rerank -> relevance floor. */
-import { settings } from "./config.js";
-import { allowedTeams } from "./permissions.js";
+import { settings } from "../core/config.js";
+import { allowedTeams } from "../access/permissions.js";
 import { VectorStore } from "./store.js";
 import { buildStats, scoreChunk, type CorpusStats } from "./bm25.js";
-import type { Chunk, Identity } from "./types.js";
+import type { Chunk, Identity } from "../core/types.js";
 
 /**
  * Chapters that restate facts owned elsewhere. An FAQ entry is a correct

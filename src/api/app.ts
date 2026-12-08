@@ -9,12 +9,12 @@ import express, { type NextFunction, type Request, type Response } from "express
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 
-import { run as runAgent } from "./agent/graph.js";
-import * as audit from "./audit.js";
-import { AuthError, resolveIdentity } from "./auth.js";
-import { I_DONT_KNOW } from "./constants.js";
-import { listDocuments } from "./retriever.js";
-import type { Identity } from "./types.js";
+import { run as runAgent } from "../agent/graph.js";
+import * as audit from "../access/audit.js";
+import { AuthError, resolveIdentity } from "../access/auth.js";
+import { I_DONT_KNOW } from "../core/constants.js";
+import { listDocuments } from "../retrieval/retriever.js";
+import type { Identity } from "../core/types.js";
 
 /** Note: there is deliberately no `team` field. Team comes from the API key. */
 const AskRequest = z.object({

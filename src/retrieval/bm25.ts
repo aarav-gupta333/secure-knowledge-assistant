@@ -11,8 +11,8 @@
  * No dependency, and the corpus is small enough that the statistics are built
  * once from the index.
  */
-import { tokens } from "./text.js";
-import type { Chunk } from "./types.js";
+import { tokens } from "../core/text.js";
+import type { Chunk } from "../core/types.js";
 
 const K1 = 1.5;
 const B = 0.75;

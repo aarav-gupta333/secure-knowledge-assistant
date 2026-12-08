@@ -9,8 +9,8 @@ import { appendFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 
-import { settings } from "./config.js";
-import type { Identity } from "./types.js";
+import { settings } from "../core/config.js";
+import type { Identity } from "../core/types.js";
 
 export const ANSWERED = "answered";
 export const NOT_FOUND = "not_found";

@@ -4,11 +4,11 @@
  * Each node does one thing and appends itself to `trace`, which the API returns
  * so the graph's path (including the single rewrite loop) is visible live.
  */
-import { settings } from "../config.js";
-import { I_DONT_KNOW } from "../constants.js";
-import { getReasoner } from "../reasoner.js";
-import { listDocuments, search } from "../retriever.js";
-import { citationLabel, toCitation } from "../types.js";
+import { settings } from "../core/config.js";
+import { I_DONT_KNOW } from "../core/constants.js";
+import { getReasoner } from "./reasoner.js";
+import { listDocuments, search } from "../retrieval/retriever.js";
+import { citationLabel, toCitation } from "../core/types.js";
 import type { AgentStateType } from "./state.js";
 
 export async function nodeRoute(state: AgentStateType) {

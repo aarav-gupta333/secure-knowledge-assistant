@@ -8,9 +8,9 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import YAML from "yaml";
 
-import type { ChunkLevel } from "./config.js";
+import type { ChunkLevel } from "../core/config.js";
 import { scrub } from "./sanitize.js";
-import type { Chunk } from "./types.js";
+import type { Chunk } from "../core/types.js";
 
 const FRONT_MATTER = /^---\s*\n([\s\S]*?)\n---\s*\n/;
 const HEADING_SUB = /^(#{2,3})\s+(.+?)\s*$/gm;

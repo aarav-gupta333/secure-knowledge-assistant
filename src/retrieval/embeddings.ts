@@ -7,7 +7,7 @@
  */
 import { createHash } from "node:crypto";
 
-import { settings } from "./config.js";
+import { settings } from "../core/config.js";
 
 export interface Embedder {
   readonly name: string;

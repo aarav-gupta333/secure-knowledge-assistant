@@ -14,7 +14,7 @@ dotenv.config();
  */
 function findRoot(start: string): string {
   let dir = start;
-  for (let i = 0; i < 6; i += 1) {
+  for (let i = 0; i < 8; i += 1) {
     if (existsSync(path.join(dir, "package.json"))) return dir;
     const parent = path.dirname(dir);
     if (parent === dir) break;

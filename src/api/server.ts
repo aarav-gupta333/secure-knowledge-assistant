@@ -1,6 +1,6 @@
 /** Entry point for the HTTP API. */
-import { createApp } from "./api.js";
-import { settings } from "./config.js";
+import { createApp } from "./app.js";
+import { settings } from "../core/config.js";
 
 const app = createApp();
 app.listen(settings.port, () => {

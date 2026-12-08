@@ -11,9 +11,9 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import path from "node:path";
 
-import { settings } from "./config.js";
+import { settings } from "../core/config.js";
 import { getEmbedder } from "./embeddings.js";
-import type { Chunk } from "./types.js";
+import type { Chunk } from "../core/types.js";
 
 interface StoredRecord extends Omit<Chunk, "score"> {
   embedding: number[];

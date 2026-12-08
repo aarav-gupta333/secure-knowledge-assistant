@@ -1,7 +1,7 @@
 /** Graph state. `identity` is injected by the server, never by the caller. */
 import { Annotation } from "@langchain/langgraph";
 
-import type { Chunk, Citation, Identity } from "../types.js";
+import type { Chunk, Citation, Identity } from "../core/types.js";
 
 const replace = <T>(defaultValue: () => T) => ({
   reducer: (_current: T, next: T) => next,

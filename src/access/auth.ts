@@ -7,9 +7,9 @@
 import { createHash } from "node:crypto";
 import { readFileSync, existsSync } from "node:fs";
 
-import { settings } from "./config.js";
+import { settings } from "../core/config.js";
 import { isTeam } from "./permissions.js";
-import type { Identity } from "./types.js";
+import type { Identity } from "../core/types.js";
 
 export class AuthError extends Error {
   constructor() {

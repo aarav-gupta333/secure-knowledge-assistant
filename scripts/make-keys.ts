@@ -10,7 +10,7 @@ import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
-import { ROOT } from "../src/config.js";
+import { ROOT } from "../src/core/config.js";
 
 const KEYS: Record<string, { team: string; active: boolean }> = {
   hr_key: { team: "hr", active: true },

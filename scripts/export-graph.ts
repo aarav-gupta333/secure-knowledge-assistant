@@ -8,7 +8,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 import { getAgent } from "../src/agent/graph.js";
-import { ROOT } from "../src/config.js";
+import { ROOT } from "../src/core/config.js";
 
 const outDir = path.join(ROOT, "docs");
 mkdirSync(outDir, { recursive: true });

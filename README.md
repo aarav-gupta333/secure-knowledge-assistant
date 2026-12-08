@@ -252,15 +252,22 @@ hashing embedder, BM25 reranker, heuristic reasoner, no API key:
 | Metric | Result |
 |---|---|
 | Retrieval accuracy (hit@5) | **100%** (35 answerable) |
-| Refusal accuracy | **100%** (9 refusal) |
+| Refusal accuracy | 88.9% (9 refusal) |
 | Leaked restricted terms | **0** |
-| Answer accuracy (value + citation) | 42.9% |
+| Answer accuracy (value + citation) | 60% |
 
-Retrieval finds the right section every time; the gap is the offline answerer,
-which is extractive and deliberately conservative. Where it cannot confirm an
-answer it refuses, which is why refusal accuracy is 100% and answer accuracy is
-not. **Set `ANTHROPIC_API_KEY` and re-run before reporting answer accuracy** —
-that number is a floor, not a result.
+Retrieval finds the right section every time. The remaining gap is the offline
+answerer, which is extractive: it can tell which section matched, but not
+whether that section answers the question that was asked.
+
+The one refusal it misses is question 41 — a general user asking about annual
+leave entitlement. It replies with the public year-end shutdown rule, which
+mentions annual leave but states no entitlement. Nothing restricted leaks, and
+leak terms stay at 0; the answer is simply off-target. Distinguishing "mentions
+the topic" from "answers the question" is what the LLM grading node does.
+
+**Set `ANTHROPIC_API_KEY` and re-run before reporting these figures** — they are
+a floor, not a result.
 
 ---|---|---|---|---|
 | Chapter (`##`) | 68 | 203 | 95.2% | **0%** |
@@ -276,30 +283,47 @@ its chapter heading before embedding, which is what ingestion does.
 
 ## Repository layout
 
+Folders map onto the assignment's numbered requirements.
+
 ```
 src/
-  config.ts       settings from environment; locates the project root
-  constants.ts    the single refusal string and not-found object
-  types.ts        Identity, Chunk, Citation and citation formatting
-  auth.ts         API key -> Identity (SHA-256, revocation, flattened timing)
-  permissions.ts  team -> visible teams
-  ingest.ts       front matter, section splitting, version handling
-  sanitize.ts     strips instruction-like text from documents
-  text.ts         shared tokeniser + light stemmer for the offline paths
-  embeddings.ts   transformers.js, with a hashing fallback
-  store.ts        vector store + the team filter
-  retriever.ts    filtered search -> rerank -> relevance floor
-  reasoner.ts     Anthropic and heuristic reasoning behind one interface
-  security.ts     constant-time wrapper for lookups
-  audit.ts        JSONL audit log
-  agent/          LangGraph state, nodes, graph
-  api.ts          Express app
-  server.ts       HTTP entry point
-  mcp-tools.ts    the three tool handlers (testable)
-  mcp-server.ts   MCP wiring and schemas
-eval/             questions.yaml, run-eval.ts
-scripts/          make-keys.ts, ingest.ts, export-graph.ts
-docs/             graph.png
+  core/         shared foundation
+    config.ts         settings from environment; locates the project root
+    constants.ts      the single refusal string and not-found object
+    types.ts          Identity, Chunk, Citation, citation formatting
+    text.ts           tokeniser + light stemmer
+
+  retrieval/    requirement 1 - retrieval pipeline
+    ingest.ts         front matter, section splitting, version handling
+    sanitize.ts       strips instruction-like text from documents
+    embeddings.ts     transformers.js, with a hashing fallback
+    store.ts          vector store + the team filter
+    bm25.ts           BM25 reranking over the indexed corpus
+    retriever.ts      filtered search -> rerank -> relevance floor
+
+  mcp/          requirement 2 - MCP server
+    tools.ts          the three tool handlers
+    server.ts         schemas and stdio wiring
+
+  agent/        requirement 3 - LangGraph agent
+    state.ts          what flows between nodes
+    nodes.ts          the seven nodes and the branch logic
+    graph.ts          graph assembly and invocation
+    reasoner.ts       Anthropic and heuristic reasoning
+
+  api/          requirement 4 - HTTP API
+    app.ts            Express routes and API-key middleware
+    server.ts         entry point
+
+  access/       rules 1-3 - access control, disclosure, logging
+    auth.ts           API key -> Identity (SHA-256, revocation, flat timing)
+    permissions.ts    team -> visible teams
+    security.ts       constant-time wrapper for lookups
+    audit.ts          JSONL audit log
+
+eval/           requirement 5 - questions.yaml, run-eval.ts
+scripts/        make-keys.ts, ingest.ts, export-graph.ts
+docs/           graph.png
 ```
 
 ## Design decisions

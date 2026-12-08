@@ -9,13 +9,13 @@
  * which the MCP client config supplies. It is never a tool argument, so a model -
  * or a document trying to influence one - cannot assert a different team.
  */
-import * as audit from "./audit.js";
-import { AuthError, resolveIdentity } from "./auth.js";
-import { NOT_FOUND, UNAUTHORIZED } from "./constants.js";
-import { allowedTeams } from "./permissions.js";
-import { fetchSection, listDocuments, search } from "./retriever.js";
-import { constantTime } from "./security.js";
-import { toResult, type Identity } from "./types.js";
+import * as audit from "../access/audit.js";
+import { AuthError, resolveIdentity } from "../access/auth.js";
+import { NOT_FOUND, UNAUTHORIZED } from "../core/constants.js";
+import { allowedTeams } from "../access/permissions.js";
+import { fetchSection, listDocuments, search } from "../retrieval/retriever.js";
+import { constantTime } from "../access/security.js";
+import { toResult, type Identity } from "../core/types.js";
 
 export function callerIdentity(): Identity | null {
   try {

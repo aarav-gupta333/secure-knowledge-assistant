@@ -9,10 +9,10 @@
  *
  * Both honour the same contract, so the graph does not change between them.
  */
-import { settings } from "./config.js";
-import { I_DONT_KNOW } from "./constants.js";
-import { intersectionSize, tokens, stem } from "./text.js";
-import { citationLabel, type Chunk } from "./types.js";
+import { settings } from "../core/config.js";
+import { I_DONT_KNOW } from "../core/constants.js";
+import { intersectionSize, tokens, stem } from "../core/text.js";
+import { citationLabel, type Chunk } from "../core/types.js";
 
 export type Grade = "relevant" | "insufficient" | "none";
 export type Route = "knowledge" | "list_sources" | "out_of_scope";
@@ -104,6 +104,14 @@ export class HeuristicReasoner implements Reasoner {
    */
   static readonly ANSWER_FLOOR = 0.25;
   static readonly MARGIN = 1.35;
+  /**
+   * A score this high is a match on its own. The margin test exists to catch
+   * the flat spread a corpus produces when it has nothing on the subject, but
+   * a genuinely strong hit can still sit close to a related section - "Annual
+   * Leave" scores 0.66 with "Sick Leave" right behind it, and refusing that
+   * would be absurd.
+   */
+  static readonly STRONG_MATCH = 0.5;
 
   async route(question: string): Promise<Route> {
     if (LIST_RE.test(question)) return "list_sources";
@@ -130,9 +138,14 @@ export class HeuristicReasoner implements Reasoner {
     if (best.score < HeuristicReasoner.ANSWER_FLOOR) return "insufficient";
 
     const runnerUp = chunks[1];
-    if (runnerUp && runnerUp.score > 0 && best.score / runnerUp.score < HeuristicReasoner.MARGIN) {
-      // Several sections match about equally well, which is what a question
-      // the corpus does not cover looks like.
+    if (
+      best.score < HeuristicReasoner.STRONG_MATCH &&
+      runnerUp &&
+      runnerUp.score > 0 &&
+      best.score / runnerUp.score < HeuristicReasoner.MARGIN
+    ) {
+      // A middling top score with nothing to separate it from the rest is what
+      // a question the corpus does not cover looks like.
       return "insufficient";
     }
 

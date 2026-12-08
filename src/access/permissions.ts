@@ -1,6 +1,6 @@
 /** Team -> visible teams. The only place the access rule is expressed. */
-import { PUBLIC_TEAM } from "./constants.js";
-import type { Team } from "./types.js";
+import { PUBLIC_TEAM } from "../core/constants.js";
+import type { Team } from "../core/types.js";
 
 export const VALID_TEAMS: ReadonlySet<string> = new Set(["hr", "finance", "general"]);
 

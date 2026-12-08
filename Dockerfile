@@ -18,4 +18,4 @@ EXPOSE 8000
 HEALTHCHECK --interval=15s --timeout=3s --start-period=20s --retries=5 \
   CMD curl -fsS http://localhost:8000/health || exit 1
 
-CMD ["node", "dist/src/server.js"]
+CMD ["node", "dist/src/api/server.js"]

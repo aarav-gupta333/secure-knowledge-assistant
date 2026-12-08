@@ -8,7 +8,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 
-import { getDocumentSection, listSources, searchKnowledge } from "./mcp-tools.js";
+import { getDocumentSection, listSources, searchKnowledge } from "./tools.js";
 
 const server = new McpServer({ name: "secure-knowledge-assistant", version: "1.0.0" });
 
