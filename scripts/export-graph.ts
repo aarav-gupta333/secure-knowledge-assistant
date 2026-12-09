@@ -1,9 +1,3 @@
-/**
- * Export the LangGraph diagram to docs/graph.mmd and, when the renderer is
- * reachable, docs/graph.png.
- *
- *   npm run graph
- */
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 

@@ -1,9 +1,3 @@
-/**
- * MCP server exposing three tools over stdio.
- *
- * The handlers themselves live in mcp-tools.ts so they can be attacked directly
- * in the test suite. This file is only the wiring and the schemas.
- */
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";

@@ -9,17 +9,19 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "keys": "tsx scripts/make-keys.ts",
     "ingest": "tsx scripts/ingest.ts",
     "graph": "tsx scripts/export-graph.ts",
     "api": "tsx watch src/api/server.ts",
     "start": "node dist/src/api/server.js",
     "mcp": "tsx src/mcp/server.ts",
     "eval": "tsx eval/run-eval.ts --report reports/evaluation_report.md",
-    "setup": "npm run keys && npm run ingest"
+    "setup": "npm run ingest",
+    "attacks": "vitest run eval/attacks.test.ts",
+    "test": "vitest run"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.32.1",
+    "@huggingface/transformers": "^3.8.1",
     "@langchain/langgraph": "^0.2.44",
     "@modelcontextprotocol/sdk": "^1.12.0",
     "dotenv": "^16.4.7",
@@ -27,13 +29,13 @@
     "yaml": "^2.6.1",
     "zod": "^3.24.1"
   },
-  "optionalDependencies": {
-    "@huggingface/transformers": "^3.8.1"
-  },
   "devDependencies": {
     "@types/express": "^5.0.0",
     "@types/node": "^22.10.2",
+    "@types/supertest": "^6.0.2",
+    "supertest": "^7.0.0",
     "tsx": "^4.19.2",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
   }
 }

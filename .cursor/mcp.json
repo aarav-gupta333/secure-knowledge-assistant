@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "secure-knowledge": {
+      "command": "node",
+      "args": [
+        "C:\\Users\\Aarav Gupta\\Downloads\\C2\\secure-knowledge-assistant\\dist\\src\\mcp\\server.js"
+      ],
+      "env": {
+        "SKA_API_KEY": "finance_key"
+      }
+    }
+  }
+}

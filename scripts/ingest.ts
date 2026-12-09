@@ -1,9 +1,3 @@
-/**
- * Build the knowledge index.
- *
- *   npm run ingest
- *   npm run ingest -- --level chapter
- */
 import { parseArgs } from "node:util";
 
 import { settings, type ChunkLevel } from "../src/core/config.js";

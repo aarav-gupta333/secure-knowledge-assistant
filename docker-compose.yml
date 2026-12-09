@@ -1,13 +1,11 @@
 services:
-  # One-shot: generates the API key file and builds the index, then exits.
+  # One-shot: builds the index, then exits.
   ingest:
     build: .
-    command: >
-      sh -c "node dist/scripts/make-keys.js && node dist/scripts/ingest.js"
+    command: node dist/scripts/ingest.js
     env_file: .env
     volumes:
       - ./data:/app/data
-      - ./config:/app/config
       - ./logs:/app/logs
 
   api:
@@ -20,7 +18,6 @@ services:
       - "8000:8000"
     volumes:
       - ./data:/app/data
-      - ./config:/app/config
       - ./logs:/app/logs
 
   # Not started by `docker compose up`. The MCP server speaks stdio, so the
@@ -34,5 +31,4 @@ services:
       SKA_API_KEY: ${SKA_API_KEY:-general_key}
     volumes:
       - ./data:/app/data
-      - ./config:/app/config
       - ./logs:/app/logs

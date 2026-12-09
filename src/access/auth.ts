@@ -1,15 +1,6 @@
-/**
- * API key -> Identity.
- *
- * Keys are never stored in plain text and never written to the audit log.
- * Missing, invalid and revoked keys all fail the same way (attacks A5 and A6).
- */
 import { createHash } from "node:crypto";
-import { readFileSync, existsSync } from "node:fs";
 
-import { settings } from "../core/config.js";
-import { isTeam } from "./permissions.js";
-import type { Identity } from "../core/types.js";
+import type { Identity, Team } from "../core/types.js";
 
 export class AuthError extends Error {
   constructor() {
@@ -18,52 +9,30 @@ export class AuthError extends Error {
   }
 }
 
-interface KeyRecord {
-  key_id: string;
-  team: string;
-  active: boolean;
-  label?: string;
+// The assessment's demo keys. A real deployment would load these from a secret
+// store or an identity provider; the shape stays the same either way.
+// `active: false` is how a key is revoked - it exists, and is still refused.
+const KEYS: Record<string, { team: Team; active: boolean }> = {
+  hr_key: { team: "hr", active: true },
+  finance_key: { team: "finance", active: true },
+  general_key: { team: "general", active: true },
+  revoked_key: { team: "general", active: false },
+};
+
+// A short digest, so the audit log can identify a caller without ever
+// recording the key itself.
+function keyId(apiKey: string): string {
+  return "k_" + createHash("sha256").update(apiKey, "utf8").digest("hex").slice(0, 8);
 }
 
-let cache: Record<string, KeyRecord> | null = null;
-
-export function hashKey(apiKey: string): string {
-  return createHash("sha256").update(apiKey, "utf8").digest("hex");
-}
-
-export function keyIdFor(apiKey: string): string {
-  return "k_" + hashKey(apiKey).slice(0, 8);
-}
-
-function keyTable(): Record<string, KeyRecord> {
-  if (cache) return cache;
-  if (!existsSync(settings.apiKeysFile)) {
-    throw new Error(
-      `API key file not found at ${settings.apiKeysFile}. Run: npm run keys`,
-    );
-  }
-  cache = JSON.parse(readFileSync(settings.apiKeysFile, "utf8")) as Record<string, KeyRecord>;
-  return cache;
-}
-
-/** Drop the cached key table (used by tests). */
-export function reloadKeys(): void {
-  cache = null;
-}
-
-/**
- * The ONLY way a team is determined anywhere in this system.
- *
- * Never accepts a team from a request body, a tool argument or the question
- * text. Rule 1 of the brief: permissions are enforced by server code.
- */
+// The only place a team is decided. It takes an API key and nothing else -
+// no request field, no tool argument, no part of the question.
 export function resolveIdentity(apiKey: string | undefined | null): Identity {
   if (typeof apiKey !== "string" || apiKey.length === 0) throw new AuthError();
 
-  const record = keyTable()[hashKey(apiKey)];
-  // Unknown key and revoked key are indistinguishable to the caller.
+  const record = KEYS[apiKey];
+  // unknown key and revoked key must be indistinguishable
   if (!record || !record.active) throw new AuthError();
-  if (!isTeam(record.team)) throw new AuthError();
 
-  return { keyId: record.key_id, team: record.team };
+  return { keyId: keyId(apiKey), team: record.team };
 }

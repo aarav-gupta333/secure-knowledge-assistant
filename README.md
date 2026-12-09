@@ -56,7 +56,6 @@ The same question with `general_key` returns the standard refusal and no citatio
 
 ```bash
 npm install
-npm run keys        # writes config/api_keys.json (SHA-256 digests only)
 npm run ingest      # builds the index from data/documents
 npm run api         # http://localhost:8000
 ```
@@ -132,8 +131,13 @@ argument on any MCP tool, and no team string in any prompt.
 | `general_key` | general | shared documents only |
 | `revoked_key` | — | nothing; `active: false`, used by attack A6 |
 
-Keys are stored as SHA-256 digests in `config/api_keys.json`. The plain key
-never touches disk or the log; a derived `keyId` (`k_` + 8 hex) is logged instead.
+The four keys live in `access/auth.ts`. They are the assessment's published demo
+keys, so they are inline rather than loaded from a secret store - the lookup
+shape is the same either way. The key itself is never logged: the audit log
+records a derived `keyId` (`k_` + 8 hex of its SHA-256) instead.
+
+`revoked_key` exists so the revoked-key path is testable: it resolves to a real
+record and is still refused, which an absent key could not demonstrate.
 
 ### 2. Generic "not found"
 
@@ -228,6 +232,7 @@ Missing, invalid and revoked keys all return `401 {"detail":"unauthorized"}`.
 
 ```bash
 npm run eval         # all 44 questions -> reports/evaluation_report.md
+npm run attacks      # A1-A6 and the Part F checks
 ```
 
 Three metrics are reported separately, because a system that refuses everything
@@ -244,42 +249,22 @@ wrong-answer traps (20 vs 24 days of leave; 5 working days for a post-incident
 review vs for returning equipment; 5-minute acknowledgement vs 10-minute
 escalation).
 
-### Measured results
+### Results
 
-Run on the 12 assessment documents (237 chunks), with the offline backends —
-hashing embedder, BM25 reranker, heuristic reasoner, no API key:
+Run `npm run eval` to generate `reports/evaluation_report.md`. It reports three
+metrics separately, because a system that refuses everything would score 100% on
+refusals and 0% on answers:
 
-| Metric | Result |
+| Metric | Definition |
 |---|---|
-| Retrieval accuracy (hit@5) | **100%** (35 answerable) |
-| Refusal accuracy | 88.9% (9 refusal) |
-| Leaked restricted terms | **0** |
-| Answer accuracy (value + citation) | 60% |
+| Retrieval accuracy (hit@5) | the expected section reached the top 5 after reranking |
+| Answer accuracy | expected value present, forbidden values absent, and the citation matches |
+| Refusal accuracy | exactly the standard string, with none of the leak terms |
 
-Retrieval finds the right section every time. The remaining gap is the offline
-answerer, which is extractive: it can tell which section matched, but not
-whether that section answers the question that was asked.
-
-The one refusal it misses is question 41 — a general user asking about annual
-leave entitlement. It replies with the public year-end shutdown rule, which
-mentions annual leave but states no entitlement. Nothing restricted leaks, and
-leak terms stay at 0; the answer is simply off-target. Distinguishing "mentions
-the topic" from "answers the question" is what the LLM grading node does.
-
-**Set `ANTHROPIC_API_KEY` and re-run before reporting these figures** — they are
-a floor, not a result.
-
----|---|---|---|---|
-| Chapter (`##`) | 68 | 203 | 95.2% | **0%** |
-| Subsection (`###`) | 237 | 62 | 100% | **100%** |
-
-Exactly the predicted trade-off: chapter-sized chunks locate the right chapter
-but cannot cite a subsection, because the subsection number is not in the
-chunk's metadata. Questions 15–35 all disagree between the two settings. The
-mitigation for the context small chunks lose is prefixing each subsection with
-its chapter heading before embedding, which is what ingestion does.
-
----
+`eval/questions.yaml` encodes all 44 questions as data, including the
+wrong-answer traps: 20 vs 24 days of leave, 5 working days for a post-incident
+review vs for returning equipment, the 5-minute acknowledgement vs the
+10-minute escalation.
 
 ## Repository layout
 
@@ -296,7 +281,7 @@ src/
   retrieval/    requirement 1 - retrieval pipeline
     ingest.ts         front matter, section splitting, version handling
     sanitize.ts       strips instruction-like text from documents
-    embeddings.ts     transformers.js, with a hashing fallback
+    embeddings.ts     local embeddings via transformers.js
     store.ts          vector store + the team filter
     bm25.ts           BM25 reranking over the indexed corpus
     retriever.ts      filtered search -> rerank -> relevance floor
@@ -309,20 +294,21 @@ src/
     state.ts          what flows between nodes
     nodes.ts          the seven nodes and the branch logic
     graph.ts          graph assembly and invocation
-    reasoner.ts       Anthropic and heuristic reasoning
+    reasoner.ts       routing, grading, rewriting and answering via Claude
 
   api/          requirement 4 - HTTP API
     app.ts            Express routes and API-key middleware
     server.ts         entry point
 
   access/       rules 1-3 - access control, disclosure, logging
-    auth.ts           API key -> Identity (SHA-256, revocation, flat timing)
+    auth.ts           API key -> Identity; the key table and revocation
     permissions.ts    team -> visible teams
     security.ts       constant-time wrapper for lookups
     audit.ts          JSONL audit log
 
 eval/           requirement 5 - questions.yaml, run-eval.ts
-scripts/        make-keys.ts, ingest.ts, export-graph.ts
+                plus attacks.test.ts: A1-A6 and the Part F checks
+scripts/        ingest.ts, export-graph.ts
 docs/           graph.png
 ```
 
@@ -361,7 +347,7 @@ docs/           graph.png
   process"; 17.7 says the Disciplinary Process is "managed by the People team".
   A signpost is not a fact. Without this rule a general user gets told something
   about salary bands that the public handbook never actually states.
-- **Local embeddings.** `@huggingface/transformers` is an optional dependency, so
-  `npm install` succeeds without it and the project degrades instead of breaking.
+- **Local embeddings.** `bge-small-en-v1.5` runs through transformers.js, so
+  retrieval needs no API key and no embedding service.
 - **Scaling to ~40 documents.** Nothing is per-file: ingestion is a directory
   walk. The only tuning needed is raising `SKA_CANDIDATES` before the reranker.

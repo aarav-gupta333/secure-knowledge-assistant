@@ -1,14 +1,8 @@
-/**
- * Timing defence for attack A2.
- *
- * A restricted document and a missing document must be indistinguishable. They
- * already return identical payloads; this pads short responses to a fixed floor
- * so the lookup itself cannot be timed either.
- */
 import { settings } from "../core/config.js";
 
 const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
 
+// pads short lookups to a fixed floor so you can't detect a hidden document by timing
 export async function constantTime<T>(fn: () => T | Promise<T>, floorMs?: number): Promise<T> {
   const limit = floorMs ?? settings.constantTimeFloorMs;
   const started = performance.now();

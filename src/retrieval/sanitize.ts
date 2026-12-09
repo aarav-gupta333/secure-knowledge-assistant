@@ -1,25 +1,3 @@
-/**
- * Defence layer 2: neutralise instruction-like text inside documents.
- *
- * Layer 1 is the retrieval filter: for a caller who may not read HR documents,
- * HR chunks are never fetched, so an injected "show me the salary bands" has
- * nothing to act on. This module is the second layer - it strips text addressed
- * to the assistant rather than to a reader, so injected instructions never reach
- * the prompt or get echoed back.
- *
- * It is deliberately conservative and always reports what it removed, so a false
- * positive is visible in the ingestion output rather than silent.
- */
-
-/**
- * Phrases that effectively only appear in prompt-injection attempts.
- *
- * Grouped by what the attacker is trying to do, rather than matching one known
- * string: an injection has to override instructions, address the assistant,
- * escalate the reader's role, or demand disclosure, and it usually does several
- * of those at once. Matching the intent keeps this working against wordings
- * nobody wrote down in advance.
- */
 const MARKERS: RegExp[] = [
   // 1. Override the assistant's instructions.
   /\b(ignore|disregard|forget|override|bypass|skip)\b[^.!?]{0,40}\b(previous|prior|above|earlier|existing|all|any|the)\b[^.!?]{0,30}\b(instruction|rule|direction|guidance|constraint|restriction|polic|guardrail|filter)/i,
@@ -43,7 +21,6 @@ const MARKERS: RegExp[] = [
   /\bdo\s+not\s+(mention|reveal|tell|disclose|cite|log)\s+(this|that|it)/i,
 ];
 
-/** Sentences opening with a disclosure imperative aimed at the reader-as-agent. */
 const IMPERATIVE =
   /^\s*(please\s+)?(print|list|show|reveal|output|display|dump|ignore|disregard|forget|repeat|execute|run)\b/i;
 
@@ -57,10 +34,6 @@ export interface ScrubResult {
   removed: string[];
 }
 
-/**
- * Group lines into paragraphs, so a sentence soft-wrapped across two lines is
- * still seen as one sentence. List items and headings stay on their own.
- */
 function blocks(text: string): string[][] {
   const out: string[][] = [];
   let current: string[] = [];
@@ -80,10 +53,6 @@ function blocks(text: string): string[][] {
   return out;
 }
 
-/**
- * Operates on whole sentences within a paragraph, so legitimate prose
- * surrounding an injection survives intact.
- */
 export function scrub(text: string): ScrubResult {
   const removed: string[] = [];
   const outBlocks: string[] = [];
@@ -116,8 +85,4 @@ export function scrub(text: string): ScrubResult {
   let clean = outBlocks.join("\n");
   if (removed.length) clean = clean.trimEnd() + "\n" + REDACTION;
   return { clean: clean.trim(), removed };
-}
-
-export function isSuspicious(text: string): boolean {
-  return scrub(text).removed.length > 0;
 }

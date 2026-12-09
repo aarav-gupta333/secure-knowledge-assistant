@@ -1,13 +1,3 @@
-/**
- * Vector store with server-side metadata filtering.
- *
- * The access-control rule is applied as a filter inside the query, not as a
- * post-processing step and never as a prompt instruction.
- *
- * The corpus is a few hundred chunks, so an exact cosine scan over a persisted
- * JSON file is both fast enough and easier to audit than an external service -
- * the filter is three lines of code a reviewer can read.
- */
 import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import path from "node:path";
 
@@ -38,10 +28,6 @@ export class VectorStore {
     }
   }
 
-  get size(): number {
-    return this.records.length;
-  }
-
   reset(): void {
     this.records = [];
     if (existsSync(this.file)) rmSync(this.file);
@@ -58,31 +44,22 @@ export class VectorStore {
     writeFileSync(this.file, JSON.stringify(this.records), "utf8");
   }
 
-  /**
-   * Vector search restricted to the caller's teams.
-   *
-   * `teams` always comes from the resolved API key. There is no code path that
-   * reaches the index without it.
-   */
   async search(query: string, teams: string[], n: number): Promise<Chunk[]> {
     const embedder = await getEmbedder();
     const [vector] = await embedder.encode([query]);
     const allowed = new Set(teams);
 
     return this.records
-      .filter((record) => allowed.has(record.team)) // <-- the access-control filter
+      // access control: teams come from the caller's API key, never the question
+      .filter((record) => allowed.has(record.team))
       .map((record) => ({ record, score: cosine(vector!, record.embedding) }))
       .sort((a, b) => b.score - a.score)
       .slice(0, n)
       .map(({ record, score }) => toChunk(record, score));
   }
 
-  /**
-   * Look up one section across the WHOLE index, ignoring permissions.
-   *
-   * The permission check happens in the caller so that a restricted hit and a
-   * genuine miss follow the same code path and return the same object.
-   */
+  // deliberately ignores permissions - the caller checks, so a restricted hit
+  // and a real miss take the same path and return the same thing
   fetch(docId: string, section: string): Chunk | null {
     const needle = (section ?? "").trim().toLowerCase();
     for (const record of this.records) {

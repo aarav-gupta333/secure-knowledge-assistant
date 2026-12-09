@@ -1,4 +1,3 @@
-/** Entry point for the HTTP API. */
 import { createApp } from "./app.js";
 import { settings } from "../core/config.js";
 

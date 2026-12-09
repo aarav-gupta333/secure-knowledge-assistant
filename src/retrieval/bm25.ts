@@ -1,22 +1,8 @@
-/**
- * BM25 ranking over the indexed corpus.
- *
- * Used as the reranker whenever the trained cross-encoder is not available.
- * Plain token overlap treats every word as equally informative, so "days" in
- * "how many days of annual leave" counts for as much as "leave" - which is how
- * an FAQ about learning days wins a question about annual leave. BM25 weights
- * each term by how rare it is in this corpus, which is exactly the signal that
- * was missing.
- *
- * No dependency, and the corpus is small enough that the statistics are built
- * once from the index.
- */
 import { tokens } from "../core/text.js";
 import type { Chunk } from "../core/types.js";
 
 const K1 = 1.5;
 const B = 0.75;
-/** Terms in a heading describe the whole section, so they count for more. */
 const HEADING_WEIGHT = 2;
 
 export interface CorpusStats {
@@ -46,8 +32,6 @@ export function buildStats(texts: string[]): CorpusStats {
 
 function idf(term: string, stats: CorpusStats): number {
   const df = stats.documentFrequency.get(term) ?? 0;
-  // Robertson/Sparck-Jones idf, floored so a term in every document still
-  // contributes a little rather than going negative.
   return Math.max(
     0.01,
     Math.log(1 + (stats.totalDocuments - df + 0.5) / (df + 0.5)),

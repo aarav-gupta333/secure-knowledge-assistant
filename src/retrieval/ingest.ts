@@ -1,9 +1,3 @@
-/**
- * Document loading, section splitting and chunk construction.
- *
- * Nothing here is hardcoded per file: ingestion is a directory walk, so the same
- * code handles the 12 sample documents or the ~40 the brief describes.
- */
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import YAML from "yaml";
@@ -15,7 +9,6 @@ import type { Chunk } from "../core/types.js";
 const FRONT_MATTER = /^---\s*\n([\s\S]*?)\n---\s*\n/;
 const HEADING_SUB = /^(#{2,3})\s+(.+?)\s*$/gm;
 const HEADING_CHAPTER = /^(##)\s+(.+?)\s*$/gm;
-/** "19.8 Post-incident review" or "19.8. Post-incident review" */
 const NUMBERED = /^(\d+(?:\.\d+)+)\.?\s+(.*)$/;
 
 export interface RawDocument {
@@ -24,13 +17,11 @@ export interface RawDocument {
   team: string;
   date: string;
   version: number;
-  /** Front-matter `status`, e.g. "current" or "superseded by version 2.0". */
   status: string;
   body: string;
   sourceFile: string;
 }
 
-/** A document that says it is superseded is never indexed, whatever its version. */
 const SUPERSEDED = /\bsupersede|\bobsolete\b|\bretired\b|\barchived\b|\bwithdrawn\b/i;
 
 export function parseDocument(filePath: string): RawDocument {
@@ -62,17 +53,11 @@ export function loadDocuments(folder: string): RawDocument[] {
     .map((name) => parseDocument(path.join(folder, name)));
 }
 
-/**
- * Leave Policy v1 and v2 share a doc_id; only the current one is searchable.
- *
- * Two independent signals, so neither alone has to be right: a document whose
- * front-matter `status` says it is superseded is dropped outright, and among
- * what remains the highest version per doc_id wins.
- */
 export function keepCurrentVersions(docs: RawDocument[]): {
   current: RawDocument[];
   superseded: RawDocument[];
 } {
+  // two signals: an explicit status, and the highest version per doc_id
   const live = docs.filter((doc) => !SUPERSEDED.test(doc.status));
 
   const best = new Map<string, RawDocument>();
@@ -92,13 +77,6 @@ export interface SplitOptions {
   onSanitize?: (file: string, heading: string, removed: string[]) => void;
 }
 
-/**
- * level="chapter" -> split on "##" only       (~450 words per chunk)
- * level="sub"     -> split on "##" and "###"  (~100 words per chunk)
- *
- * Each subsection chunk is prefixed with its chapter heading so the embedding
- * keeps the surrounding context that small chunks otherwise lose.
- */
 export function splitSections(doc: RawDocument, options: SplitOptions = {}): Chunk[] {
   const level = options.level ?? "sub";
   const pattern = level === "chapter" ? HEADING_CHAPTER : HEADING_SUB;
@@ -120,7 +98,6 @@ export function splitSections(doc: RawDocument, options: SplitOptions = {}): Chu
         sectionNo: "",
         text: clean,
         sourceFile: doc.sourceFile,
-        suspicious: removed.length > 0,
         score: 0,
       },
     ];
@@ -141,8 +118,6 @@ export function splitSections(doc: RawDocument, options: SplitOptions = {}): Chu
     const { clean: content, removed } = scrub(doc.body.slice(start, end).trim());
     if (removed.length) options.onSanitize?.(doc.sourceFile, heading, removed);
 
-    // A chapter heading immediately followed by its subsections carries no
-    // content of its own, so skip the empty parent.
     if (!content && mark[1] === "##" && level === "sub") continue;
 
     const numbered = NUMBERED.exec(heading);
@@ -161,7 +136,6 @@ export function splitSections(doc: RawDocument, options: SplitOptions = {}): Chu
       sectionNo,
       text: `${prefix}\n${content}`.trim(),
       sourceFile: doc.sourceFile,
-      suspicious: removed.length > 0,
       score: 0,
     });
   }

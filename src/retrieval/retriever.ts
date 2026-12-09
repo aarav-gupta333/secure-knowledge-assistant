@@ -1,16 +1,11 @@
-/** Permission-aware retrieval: filtered search -> rerank -> relevance floor. */
 import { settings } from "../core/config.js";
 import { allowedTeams } from "../access/permissions.js";
 import { VectorStore } from "./store.js";
 import { buildStats, scoreChunk, type CorpusStats } from "./bm25.js";
 import type { Chunk, Identity } from "../core/types.js";
 
-/**
- * Chapters that restate facts owned elsewhere. An FAQ entry is a correct
- * answer but a worse citation than the policy section it summarises, and FAQ
- * text matches a user's phrasing almost by construction - it is written in
- * question form - so without this it wins nearly every query.
- */
+// FAQ and glossary chapters restate facts owned elsewhere. They match a user's
+// phrasing too easily, and make a worse citation than the section they summarise.
 const RESTATEMENT_CHAPTER = /frequently asked questions|\bfaq\b|glossary|appendix|appendices/i;
 const RESTATEMENT_PENALTY = 0.75;
 
@@ -23,7 +18,6 @@ export interface Reranker {
   score(query: string, chunks: Chunk[]): Promise<number[]>;
 }
 
-/** Dependency-free reranker: BM25 over the indexed corpus. */
 export class Bm25Reranker implements Reranker {
   readonly name = "bm25";
   private stats: CorpusStats | null = null;
@@ -54,20 +48,11 @@ export function getStore(): VectorStore {
   return store;
 }
 
-export function resetStore(): void {
-  store = null;
-}
-
 export interface SearchOptions {
   k?: number;
   floor?: number;
 }
 
-/**
- * The single retrieval entry point used by both the API and the MCP server.
- *
- * Teams come from `identity`, which is produced only by resolving an API key.
- */
 export async function search(
   query: string,
   identity: Identity,
@@ -84,8 +69,7 @@ export async function search(
   return candidates
     .map((chunk, i) => ({ ...chunk, score: (scores[i] ?? 0) * canonicalWeight(chunk) }))
     .sort((a, b) => b.score - a.score)
-    // Apply the relevance floor BEFORE taking the top k, so a question with no
-    // good match returns nothing rather than k weak matches.
+    // floor before slice, so a question with no good match returns nothing
     .filter((chunk) => chunk.score >= floor)
     .slice(0, k);
 }

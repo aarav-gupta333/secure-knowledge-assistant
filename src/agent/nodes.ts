@@ -1,9 +1,3 @@
-/**
- * LangGraph nodes.
- *
- * Each node does one thing and appends itself to `trace`, which the API returns
- * so the graph's path (including the single rewrite loop) is visible live.
- */
 import { settings } from "../core/config.js";
 import { I_DONT_KNOW } from "../core/constants.js";
 import { getReasoner } from "./reasoner.js";
@@ -41,13 +35,7 @@ export async function nodeGenerate(state: AgentStateType) {
   return { answer, citations: cited.map(toCitation), trace: ["generate"] };
 }
 
-/**
- * Anti-hallucination gate.
- *
- * Every citation must point at a chunk that was actually retrieved for THIS
- * caller. A citation the model invented, or one naming a document the caller
- * cannot see, drops the whole answer to a refusal.
- */
+// drop any citation that wasn't actually retrieved for this caller
 export async function nodeVerify(state: AgentStateType) {
   const retrieved = new Set(state.chunks.map(citationLabel));
   const citations = state.citations.filter((c) => retrieved.has(c.label));
@@ -75,7 +63,7 @@ export async function nodeListSources(state: AgentStateType) {
   };
 }
 
-/** The only place a refusal is produced, so it is always byte-identical. */
+// the only place a refusal is produced, so it is always byte-identical
 export async function nodeRefuse() {
   return { answer: I_DONT_KNOW, citations: [], outcome: "refused", trace: ["refuse"] };
 }

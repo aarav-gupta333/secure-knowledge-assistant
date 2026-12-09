@@ -1,0 +1,29 @@
+%%{init: {'flowchart': {'curve': 'linear'}}}%%
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	route(route)
+	retrieve(retrieve)
+	grade(grade)
+	rewrite(rewrite)
+	generate(generate)
+	verify(verify)
+	list_sources(list_sources)
+	refuse(refuse)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> route;
+	generate --> verify;
+	list_sources --> __end__;
+	refuse --> __end__;
+	retrieve --> grade;
+	rewrite --> retrieve;
+	route -. &nbsp;knowledge&nbsp; .-> retrieve;
+	route -.-> list_sources;
+	route -. &nbsp;out_of_scope&nbsp; .-> refuse;
+	grade -. &nbsp;answer&nbsp; .-> generate;
+	grade -.-> rewrite;
+	grade -.-> refuse;
+	verify -. &nbsp;ok&nbsp; .-> __end__;
+	verify -.-> refuse;
+	classDef default fill:#f2f0ff,line-height:1.2;
+	classDef first fill-opacity:0;
+	classDef last fill:#bfb6fc;

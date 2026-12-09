@@ -1,14 +1,6 @@
-/**
- * Graph assembly.
- *
- *   START -> route ------------------> refuse -> END
- *              |  \-> list_sources --------------> END
- *              v
- *           retrieve -> grade --(relevant)--> generate -> verify -> END
- *              ^           |                                 \--> refuse
- *              |           +--(insufficient, once)--> rewrite --+
- *              +------------------------------------------------+
- */
+// route -> retrieve -> grade -> generate -> verify -> END
+//                        |                      \-> refuse
+//                        \-> rewrite (once) -> retrieve
 import { END, START, StateGraph } from "@langchain/langgraph";
 
 import type { Citation, Identity } from "../core/types.js";
@@ -60,7 +52,6 @@ export interface AgentResult {
   trace: string[];
 }
 
-/** Invoke the graph for one question. Identity comes from the API key. */
 export async function run(question: string, identity: Identity): Promise<AgentResult> {
   const result = await getAgent().invoke({
     question,

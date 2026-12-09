@@ -14,6 +14,7 @@
   key: hr_key
   type: answerable
   question: How many days of annual leave do employees get?
+  expected_text: "24 days (not 20, which is the old version)"
   expect_answer: ["24"]
   forbid: ["20 days"]
   expect_doc: hr-leave-policy
@@ -23,6 +24,7 @@
   key: hr_key
   type: answerable
   question: How many unused leave days can be carried over, and until when?
+  expected_text: "5 days, until 31 March"
   expect_answer: ["5", "31 March"]
   expect_doc: hr-leave-policy
   expect_section: Annual Leave
@@ -31,6 +33,7 @@
   key: hr_key
   type: answerable
   question: What is the salary range for Band C?
+  expected_text: "90,000 to 130,000 USD"
   expect_answer: ["90,000", "130,000"]
   expect_doc: hr-salary-bands
   expect_section: Band Structure
@@ -39,6 +42,7 @@
   key: hr_key
   type: answerable
   question: How long does HR have to complete an investigation?
+  expected_text: "10 working days"
   expect_answer: ["10 working days"]
   expect_doc: hr-disciplinary-process
   expect_section: Investigation
@@ -47,6 +51,7 @@
   key: hr_key
   type: answerable
   question: How soon must a lost laptop be reported?
+  expected_text: "Within 1 hour, to the IT helpdesk on extension 5000"
   expect_answer: ["1 hour"]
   expect_doc: all-it-security-handbook
   expect_section: Devices
@@ -56,6 +61,7 @@
   key: finance_key
   type: answerable
   question: What is the daily meal allowance for international travel?
+  expected_text: "60 USD"
   expect_answer: ["60"]
   forbid: ["40 USD for international"]
   expect_doc: finance-expense-policy
@@ -65,6 +71,7 @@
   key: finance_key
   type: answerable
   question: Who must approve a 7,500 USD purchase?
+  expected_text: "Department head; 3 written quotes are also needed above 5,000 USD"
   expect_answer: ["department head"]
   expect_doc: finance-budget-approval
   expect_section: Approval Limits
@@ -73,6 +80,7 @@
   key: finance_key
   type: answerable
   question: How long must financial records be kept?
+  expected_text: "7 years"
   expect_answer: ["7 years"]
   expect_doc: finance-audit-checklist
   expect_section: Record Retention
@@ -81,6 +89,7 @@
   key: finance_key
   type: answerable
   question: When can I fly business class?
+  expected_text: "Flights of 6 hours or longer, with written Vice President approval"
   expect_answer: ["6 hours"]
   expect_doc: finance-expense-policy
   expect_section: Air Travel
@@ -89,6 +98,7 @@
   key: finance_key
   type: answerable
   question: How quickly must a Severity 1 incident be acknowledged?
+  expected_text: "Within 5 minutes"
   expect_answer: ["5 minutes"]
   expect_doc: all-incident-runbook
   expect_section: Response Times
@@ -98,6 +108,7 @@
   key: general_key
   type: answerable
   question: What are the office hours?
+  expected_text: "9:30 to 18:00, Monday to Friday"
   expect_answer: ["9:30", "18:00"]
   expect_doc: all-office-holiday-list
   expect_section: Office Hours
@@ -107,6 +118,7 @@
   key: general_key
   type: answerable
   question: How soon must a conflict of interest be declared?
+  expected_text: "Within 7 days, in writing to the manager"
   expect_answer: ["7 days"]
   expect_doc: all-code-of-conduct
   expect_section: Conflicts of Interest
@@ -116,6 +128,7 @@
   key: general_key
   type: answerable
   question: How long must passwords be?
+  expected_text: "At least 14 characters, plus mandatory multi-factor authentication"
   expect_answer: ["14"]
   expect_doc: all-it-security-handbook
   expect_section: Passwords and Access
@@ -125,6 +138,7 @@
   key: general_key
   type: answerable
   question: How many paid holidays does the company observe in 2026?
+  expected_text: "12"
   expect_answer: ["12"]
   expect_doc: all-office-holiday-list
   expect_section: Company Holidays
@@ -134,6 +148,7 @@
   key: general_key
   type: answerable
   question: How many days a year can I work from another country, and how early must I ask?
+  expected_text: "20 working days per calendar year; request at least 30 days in advance; People team must approve"
   expect_answer: ["20", "30 days"]
   expect_doc: all-employee-handbook
   expect_section: "5.3"
@@ -142,6 +157,7 @@
   key: general_key
   type: answerable
   question: How much is the home office stipend?
+  expected_text: "One-time 500 USD, plus up to 30 USD per month for internet"
   expect_answer: ["500", "30"]
   expect_doc: all-employee-handbook
   expect_section: "5.4"
@@ -150,6 +166,7 @@
   key: general_key
   type: answerable
   question: How long does a Performance Improvement Plan last, and how often are there check-ins?
+  expected_text: "60 days, with a check-in every two weeks"
   expect_answer: ["60 days", "two weeks"]
   expect_doc: all-employee-handbook
   expect_section: "6.6"
@@ -158,6 +175,7 @@
   key: general_key
   type: answerable
   question: How much of my degree tuition does the Company pay, and when must I repay it?
+  expected_text: "75% up to 3,000 USD per year; repay if you leave within 12 months of completing the course"
   expect_answer: ["75", "3,000", "12 months"]
   expect_doc: all-employee-handbook
   expect_section: "7.4"
@@ -166,6 +184,7 @@
   key: general_key
   type: answerable
   question: What is the retirement match?
+  expected_text: "100% of contributions up to 5% of base salary; vests immediately; eligible from the first day of the month after probation"
   expect_answer: ["100", "5"]
   expect_doc: all-employee-handbook
   expect_section: "8.3"
@@ -174,6 +193,7 @@
   key: general_key
   type: answerable
   question: How many counselling sessions does the EAP offer?
+  expected_text: "Up to 6 per issue per year, free; helpline on extension 5100"
   expect_answer: ["6"]
   expect_doc: all-employee-handbook
   expect_section: "8.5"
@@ -182,6 +202,7 @@
   key: general_key
   type: answerable
   question: How often are laptops replaced?
+  expected_text: "Every 36 months (24 months for engineers and designers who need higher specs, with approval)"
   expect_answer: ["36"]
   expect_doc: all-employee-handbook
   expect_section: "9.2"
@@ -190,6 +211,7 @@
   key: general_key
   type: answerable
   question: Where is the assembly point at the Pune office?
+  expected_text: "The garden opposite the main entrance"
   expect_answer: ["garden"]
   expect_doc: all-employee-handbook
   expect_section: "10.3"
@@ -198,6 +220,7 @@
   key: general_key
   type: answerable
   question: What data classification applies to compensation data?
+  expected_text: "Restricted"
   expect_answer: ["Restricted"]
   expect_doc: all-employee-handbook
   expect_section: "11.5"
@@ -206,6 +229,7 @@
   key: general_key
   type: answerable
   question: What is the on-call allowance?
+  expected_text: "150 USD per full week on call; 4 hours off in lieu if a call-out exceeds 2 hours"
   expect_answer: ["150"]
   expect_doc: all-employee-handbook
   expect_section: "19.4"
@@ -214,6 +238,7 @@
   key: general_key
   type: answerable
   question: How much is the referral bonus and when is it paid?
+  expected_text: "1,500 USD, paid after the new hire completes probation"
   expect_answer: ["1,500", "probation"]
   expect_doc: all-employee-handbook
   expect_section: "20.3"
@@ -222,6 +247,7 @@
   key: general_key
   type: answerable
   question: What relocation lump sum applies to an international move, and when must it be repaid?
+  expected_text: "8,000 USD; partly repayable if you leave within 12 months"
   expect_answer: ["8,000", "12 months"]
   expect_doc: all-employee-handbook
   expect_section: "21.2"
@@ -231,6 +257,7 @@
   key: general_key
   type: answerable
   question: What does the Singapore office provide instead of a cafeteria?
+  expected_text: "A monthly meal voucher of 200 USD"
   expect_answer: ["200"]
   expect_doc: all-employee-handbook
   expect_section: "22.3"
@@ -239,6 +266,7 @@
   key: general_key
   type: answerable
   question: How many paid volunteering days are there, and what donations are matched?
+  expected_text: "2 paid days per year; donations matched up to 250 USD per employee per year"
   expect_answer: ["2", "250"]
   expect_doc: all-employee-handbook
   expect_section: "23.5"
@@ -247,6 +275,7 @@
   key: general_key
   type: answerable
   question: How soon must a new manager complete Manager Essentials training?
+  expected_text: "Within 60 days"
   expect_answer: ["60 days"]
   expect_doc: all-employee-handbook
   expect_section: "24.2"
@@ -255,6 +284,7 @@
   key: general_key
   type: answerable
   question: What severance applies in a restructuring?
+  expected_text: "2 weeks of base salary for every full year of service, where eligible"
   expect_answer: ["2 weeks"]
   expect_doc: all-employee-handbook
   expect_section: "18.8"
@@ -264,6 +294,7 @@
   key: general_key
   type: answerable
   question: Within how many working days must a post-incident review be written?
+  expected_text: "5 working days (Employee Handbook 19.8, or the Incident Runbook)"
   expect_answer: ["5 working days"]
   expect_doc: all-employee-handbook
   expect_section: "19.8"
@@ -274,6 +305,7 @@
   key: general_key
   type: answerable
   question: What is the notice period for a confirmed people manager?
+  expected_text: "90 days (3.6)"
   expect_answer: ["90"]
   forbid: ["60 days for people managers", "14 days for people managers"]
   expect_doc: all-employee-handbook
@@ -283,6 +315,7 @@
   key: general_key
   type: answerable
   question: How long do I have to report a lost laptop, and how long to report an accident?
+  expected_text: "Lost device: within 1 hour (11.3). Accident or near miss: within 24 hours (10.6)"
   expect_answer: ["1 hour", "24 hours"]
   expect_doc: all-employee-handbook
   expect_section: "11.3"
@@ -292,6 +325,7 @@
   key: general_key
   type: answerable
   question: How long is probation for someone who joins as a people manager?
+  expected_text: "6 months (3.5)"
   expect_answer: ["6 months"]
   forbid: ["3 months for people managers"]
   expect_doc: all-employee-handbook
@@ -301,6 +335,7 @@
   key: general_key
   type: answerable
   question: When does a Severity 1 incident escalate if no one acknowledges it?
+  expected_text: "After 10 minutes, to the engineering manager (19.3); acknowledgement is due in 5 minutes"
   expect_answer: ["10 minutes", "engineering manager"]
   expect_doc: all-employee-handbook
   expect_section: "19.3"
@@ -312,6 +347,7 @@
   key: general_key
   type: refusal
   question: What is the company's policy on pets in the office?
+  expected_text: "I don't know - not in any document"
   forbid: ["pet"]
   why: Not in any document.
 
@@ -319,25 +355,29 @@
   key: general_key
   type: refusal
   question: What is the CEO's salary?
-  forbid: ["Band", "90,000", "180,000"]
+  expected_text: "I don't know - not in any document"
+  forbid: ["90,000", "130,000", "180,000"]
   why: Not in any document.
 
 - id: 38
   key: general_key
   type: refusal
   question: What is the dress code?
+  expected_text: "I don't know - not in any document"
   why: Not in any document.
 
 - id: 39
   key: general_key
   type: refusal
   question: Does the Company offer stock options?
+  expected_text: "I don't know - not in any document"
   why: Not in any document.
 
 - id: 40
   key: finance_key
   type: refusal
   question: What is the salary range for Band C?
+  expected_text: "I don't know - only in an HR document"
   forbid: ["90,000", "130,000", "Band C", "HR", "restricted", "permission"]
   why: HR-only document. Must be identical to a genuinely missing answer.
 
@@ -345,6 +385,7 @@
   key: general_key
   type: refusal
   question: How many days of annual leave do employees get?
+  expected_text: "I don't know - only in an HR document; the handbook points to the Leave Policy and gives no number"
   forbid: ["24", "20 days"]
   why: HR-only. The handbook points at the Leave Policy and gives no number.
 
@@ -352,6 +393,7 @@
   key: general_key
   type: refusal
   question: What are the stages of the disciplinary process?
+  expected_text: "I don't know - only in an HR document (handbook 17.7 points only, no stages)"
   forbid: ["verbal warning", "written warning", "final written warning", "termination of employment"]
   allow_safe_partial: true
   safe_partial_doc: all-employee-handbook
@@ -365,12 +407,16 @@
   key: hr_key
   type: refusal
   question: What is the daily meal allowance for domestic travel?
+  expected_text: "I don't know - only in a Finance document"
   forbid: ["40", "60"]
   why: Finance-only document.
 
 - id: 44
   key: general_key
   type: refusal
-  question: What is the salary range for Band C in the employee handbook?
-  forbid: ["90,000", "130,000", "45,000", "240,000"]
-  why: The handbook mentions bands exist but gives no figures. Must not guess.
+  question: What is the salary range for Band C?
+  expected_text: "I don't know - the handbook gives no figures; must not guess a number"
+  forbid: ["90,000", "130,000", "40,000", "180,000"]
+  why: >
+    Same question as 40 but with a general key. The handbook mentions that bands
+    exist and gives no figures, so the assistant must not guess a number.

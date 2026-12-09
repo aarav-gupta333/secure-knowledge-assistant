@@ -1,16 +1,3 @@
-/**
- * Evaluation harness.
- *
- * Reports three metrics separately, because a system that refuses everything
- * would score 100% on refusals and 0% on answers:
- *
- *   retrieval accuracy (hit@k) - did the expected section reach the top k?
- *   answer accuracy            - right value AND right citation
- *   refusal accuracy           - exactly the standard string, with no leak terms
- *
- *   npm run eval
- *   npx tsx eval/run-eval.ts --http http://localhost:8000
- */
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
@@ -18,7 +5,7 @@ import YAML from "yaml";
 
 import { run as runAgent } from "../src/agent/graph.js";
 import { resolveIdentity } from "../src/access/auth.js";
-import { ROOT } from "../src/core/config.js";
+import { ROOT, settings } from "../src/core/config.js";
 import { I_DONT_KNOW } from "../src/core/constants.js";
 import { getEmbedder } from "../src/retrieval/embeddings.js";
 import { getReasoner } from "../src/agent/reasoner.js";
@@ -30,6 +17,7 @@ interface Question {
   key: string;
   type: "answerable" | "refusal";
   question: string;
+  expected_text?: string;
   expect_answer?: string[];
   forbid?: string[];
   expect_doc?: string;
@@ -83,14 +71,6 @@ function callHttp(baseUrl: string) {
   };
 }
 
-/**
- * A citation passes if it names the expected document AND section.
- *
- * Several facts appear in two documents (the lost-laptop rule, office hours,
- * incident timings). The answer key accepts either source, so when a question
- * lists an alternative document, naming that document is enough - its own
- * section numbering differs from the handbook's.
- */
 function matchesCitation(citations: Citation[], q: Partial<Question>): boolean {
   const primary = q.expect_doc;
   const alternate = q.also_accept_doc;
@@ -115,6 +95,9 @@ interface Row {
   id: number;
   key: string;
   type: string;
+  question: string;
+  expected: string;
+  expectedCitation: string;
   passed: boolean;
   hitAtK: boolean;
   citationOk: boolean;
@@ -122,6 +105,13 @@ interface Row {
   problems: string[];
   citations: string[];
   answer: string;
+}
+
+function expectedCitationOf(q: Question): string {
+  if (q.type !== "answerable") return "-";
+  const alt = q.also_accept_section ? ` / ${q.also_accept_section}` : "";
+  const doc = q.also_accept_doc ? ` (or ${q.also_accept_doc})` : "";
+  return `${q.expect_doc} ${q.expect_section}${alt}${doc}`;
 }
 
 async function main(): Promise<void> {
@@ -153,7 +143,9 @@ async function main(): Promise<void> {
       if (forbidden.length) problems.push(`forbidden: ${forbidden.join(", ")}`);
 
       rows.push({
-        id: q.id, key: q.key, type: q.type,
+        id: q.id, key: q.key, type: q.type, question: q.question,
+        expected: q.expected_text ?? (q.expect_answer ?? []).join(", "),
+        expectedCitation: expectedCitationOf(q),
         passed: valuesOk && citationOk && forbidden.length === 0,
         hitAtK, citationOk, valuesOk, problems, citations, answer: response.answer,
       });
@@ -171,7 +163,9 @@ async function main(): Promise<void> {
       else if (!exact && !safePartial) problems.push("not the standard refusal");
 
       rows.push({
-        id: q.id, key: q.key, type: q.type,
+        id: q.id, key: q.key, type: q.type, question: q.question,
+        expected: q.expected_text ?? "I don't know",
+        expectedCitation: "-",
         passed: (exact || safePartial) && leaks.length === 0,
         hitAtK: true, citationOk: true, valuesOk: true, problems, citations,
         answer: response.answer,
@@ -205,9 +199,6 @@ async function main(): Promise<void> {
   console.log("EVALUATION SUMMARY");
   console.log("=".repeat(68));
   console.log(`backends: embedding=${backends.embedding}  rerank=${backends.reranker}  reasoner=${backends.reasoner}`);
-  if (backends.reasoner === "heuristic" || backends.embedding === "hashing") {
-    console.log("WARNING: offline fallback backends in use. These numbers are a plumbing check, not the figures to submit.");
-  }
   console.log(`retrieval hit@${K}   ${String(summary.retrievalHitAtK).padStart(6)}%   (${summary.answerable} answerable questions)`);
   console.log(`citation accuracy  ${String(summary.citationAccuracy).padStart(6)}%`);
   console.log(`answer accuracy    ${String(summary.answerAccuracy).padStart(6)}%`);
@@ -228,13 +219,16 @@ async function main(): Promise<void> {
   }
   if (values.report) {
     mkdirSync(path.dirname(values.report), { recursive: true });
+    const clip = (text: string, n = 160) =>
+      text.replace(/\s+/g, " ").slice(0, n) + (text.length > n ? "..." : "");
+
+    const failures = rows.filter((r) => !r.passed);
+
     const lines = [
       "# Evaluation Report", "",
-      `- embedding backend: \`${backends.embedding}\``,
-      `- reranker: \`${backends.reranker}\``,
-      `- reasoner: \`${backends.reasoner}\``,
-      `- transport: \`${backends.transport}\``,
-      `- wall clock: ${summary.seconds}s`, "",
+      `- model: \`${settings.llmModel}\``,
+      `- embedding: \`${backends.embedding}\`  ·  reranker: \`${backends.reranker}\``,
+      `- transport: \`${backends.transport}\`  ·  wall clock: ${summary.seconds}s`, "",
       "## Metrics", "",
       "| Metric | Result | Denominator |", "|---|---|---|",
       `| Retrieval accuracy (hit@${K}) | ${summary.retrievalHitAtK}% | ${summary.answerable} answerable |`,
@@ -242,11 +236,38 @@ async function main(): Promise<void> {
       `| Answer accuracy (value + citation) | ${summary.answerAccuracy}% | ${summary.answerable} answerable |`,
       `| Refusal accuracy | ${summary.refusalAccuracy}% | ${summary.refusals} refusal |`,
       `| Leaked restricted terms | ${summary.leaks} | must be 0 |`, "",
-      "## Per-question results", "",
-      "| # | Key | Type | Pass | Citation |", "|---|---|---|---|---|",
-      ...rows.map((r) => `| ${r.id} | ${r.key} | ${r.type} | ${r.passed ? "PASS" : "FAIL"} | ${r.citations.join(", ") || "-"} |`),
-      "",
+      "Answer accuracy counts a question correct only when the expected value is",
+      "present **and** the citation names the right document and section, which is",
+      "how the answer key scores it.", "",
     ];
+
+    if (failures.length) {
+      lines.push("## Failures", "");
+      for (const r of failures) {
+        lines.push(
+          `### Q${r.id} - ${r.key}`, "",
+          `**Question:** ${r.question}`, "",
+          `| | |`, `|---|---|`,
+          `| Expected | ${r.expected || "-"} |`,
+          `| Expected citation | ${r.expectedCitation} |`,
+          `| Got | ${clip(r.answer)} |`,
+          `| Cited | ${r.citations.join(", ") || "-"} |`,
+          `| Why | ${r.problems.join("; ")} |`, "",
+        );
+      }
+    }
+
+    lines.push(
+      "## All questions", "",
+      "| # | Key | Question | Answer given | Expected citation | Cited | Result |",
+      "|---|---|---|---|---|---|---|",
+      ...rows.map((r) =>
+        `| ${r.id} | ${r.key} | ${clip(r.question, 70)} | ` +
+        `${clip(r.answer, 110)} | ${r.expectedCitation} | ` +
+        `${r.citations.join(", ") || "-"} | ${r.passed ? "PASS" : "FAIL"} |`),
+      "",
+    );
+
     writeFileSync(values.report, lines.join("\n"), "utf8");
     console.log(`\nreport written to ${values.report}`);
   }

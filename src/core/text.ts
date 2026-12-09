@@ -1,10 +1,3 @@
-/**
- * Shared tokenisation for the offline lexical paths.
- *
- * A tiny suffix stripper is enough to make "purchase"/"purchases" and
- * "approve"/"approved" match, which is where a plain set-overlap score
- * otherwise loses good sections.
- */
 const TOKEN = /[a-z0-9]+/g;
 
 export const STOPWORDS: ReadonlySet<string> = new Set([
@@ -33,10 +26,4 @@ export function tokens(text: string): Set<string> {
     if (!STOPWORDS.has(token)) out.add(stem(token));
   }
   return out;
-}
-
-export function intersectionSize(a: Set<string>, b: Set<string>): number {
-  let count = 0;
-  for (const value of a) if (b.has(value)) count += 1;
-  return count;
 }

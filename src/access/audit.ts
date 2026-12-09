@@ -1,10 +1,3 @@
-/**
- * Append-only JSONL audit log.
- *
- * Rule 3 of the brief: record time, team, tool, query and outcome.
- * Never a raw API key, never restricted document content, never document titles
- * the caller was not permitted to see.
- */
 import { appendFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
@@ -38,7 +31,6 @@ export interface LogOptions {
   extra?: Record<string, unknown>;
 }
 
-/** Write one audit line and return it (handy in tests). */
 export function log(
   identity: Identity | null,
   tool: string,

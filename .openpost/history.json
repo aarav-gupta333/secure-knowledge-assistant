@@ -1,0 +1,320 @@
+[
+  {
+    "id": "1796794931800",
+    "timestamp": 1796794931800,
+    "request": {
+      "id": "1796794931474",
+      "name": "New Request",
+      "method": "POST",
+      "url": "http://localhost:8000/ask",
+      "params": [],
+      "headers": [
+        {
+          "key": "Accept",
+          "value": "application/json",
+          "enabled": true
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "enabled": true
+        },
+        {
+          "key": "X-API-Key",
+          "value": "hr_key",
+          "enabled": true
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{ \"question\": \"How many days of annual leave do employees get?\" }"
+      },
+      "auth": {
+        "type": "none"
+      },
+      "inheritAuth": true
+    },
+    "response": {
+      "status": 500,
+      "statusText": "Internal Server Error",
+      "headers": {
+        "connection": "keep-alive",
+        "content-length": "27",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Wed, 09 Dec 2026 05:42:11 GMT",
+        "etag": "W/\"1b-a+JMulzB7bHJgSuSPPFYBvjg+cE\"",
+        "keep-alive": "timeout=5",
+        "x-powered-by": "Express"
+      },
+      "body": "{\"detail\":\"internal error\"}",
+      "time": 290,
+      "size": 27,
+      "cookies": []
+    }
+  },
+  {
+    "id": "1796800745108",
+    "timestamp": 1796800745108,
+    "request": {
+      "id": "1796800740509",
+      "name": "New Request",
+      "method": "POST",
+      "url": "http://localhost:8000/ask",
+      "params": [],
+      "headers": [
+        {
+          "key": "Accept",
+          "value": "application/json",
+          "enabled": true
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "enabled": true
+        },
+        {
+          "key": "X-API-Key",
+          "value": "hr_key",
+          "enabled": true
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{ \"question\": \"How many days of annual leave do employees get?\" }"
+      },
+      "auth": {
+        "type": "none"
+      },
+      "inheritAuth": true
+    },
+    "response": {
+      "status": 200,
+      "statusText": "OK",
+      "headers": {
+        "connection": "keep-alive",
+        "content-length": "387",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Wed, 09 Dec 2026 07:19:05 GMT",
+        "etag": "W/\"183-W7UzxwOO//KxLti22Y80RLytPMM\"",
+        "keep-alive": "timeout=5",
+        "x-powered-by": "Express"
+      },
+      "body": "{\"answer\":\"Full-time employees receive 24 days of paid annual leave per calendar year [Leave Policy, Annual Leave].\",\"citations\":[{\"docId\":\"hr-leave-policy\",\"title\":\"Leave Policy\",\"section\":\"Annual Leave\",\"sectionNo\":\"\",\"label\":\"Leave Policy, Annual Leave\"}],\"status\":\"answered\",\"requestId\":\"f21725c5-31bd-40e7-992d-37f3eb1cb72d\",\"trace\":[\"route\",\"retrieve\",\"grade\",\"generate\",\"verify\"]}",
+      "time": 4585,
+      "size": 387,
+      "cookies": []
+    }
+  },
+  {
+    "id": "1796802129161",
+    "timestamp": 1796802129161,
+    "request": {
+      "id": "1796802125480",
+      "name": "New Request",
+      "method": "POST",
+      "url": "http://localhost:8000/ask",
+      "params": [],
+      "headers": [
+        {
+          "key": "Accept",
+          "value": "application/json",
+          "enabled": true
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "enabled": true
+        },
+        {
+          "key": "X-API-Key",
+          "value": "hr_key",
+          "enabled": true
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{ \"question\": \"How many days of annual leave do employees get?\" }"
+      },
+      "auth": {
+        "type": "none"
+      },
+      "inheritAuth": true
+    },
+    "response": {
+      "status": 200,
+      "statusText": "OK",
+      "headers": {
+        "connection": "keep-alive",
+        "content-length": "387",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Wed, 09 Dec 2026 07:42:09 GMT",
+        "etag": "W/\"183-I68LORLZRvvRldLpGKkKVEm3+5g\"",
+        "keep-alive": "timeout=5",
+        "x-powered-by": "Express"
+      },
+      "body": "{\"answer\":\"Full-time employees receive 24 days of paid annual leave per calendar year [Leave Policy, Annual Leave].\",\"citations\":[{\"docId\":\"hr-leave-policy\",\"title\":\"Leave Policy\",\"section\":\"Annual Leave\",\"sectionNo\":\"\",\"label\":\"Leave Policy, Annual Leave\"}],\"status\":\"answered\",\"requestId\":\"26974d42-f1d3-4fa0-8992-82366dd7bbf7\",\"trace\":[\"route\",\"retrieve\",\"grade\",\"generate\",\"verify\"]}",
+      "time": 3678,
+      "size": 387,
+      "cookies": []
+    }
+  },
+  {
+    "id": "1796802322684",
+    "timestamp": 1796802322684,
+    "request": {
+      "id": "1796802319098",
+      "name": "New Request",
+      "method": "POST",
+      "url": "http://localhost:8000/ask",
+      "params": [],
+      "headers": [
+        {
+          "key": "Accept",
+          "value": "application/json",
+          "enabled": true
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "enabled": true
+        },
+        {
+          "key": "X-API-Key",
+          "value": "hr_key",
+          "enabled": true
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{ \"question\": \"How many days of annual leave do employees get?\" }"
+      },
+      "auth": {
+        "type": "none"
+      },
+      "inheritAuth": true
+    },
+    "response": {
+      "status": 200,
+      "statusText": "OK",
+      "headers": {
+        "connection": "keep-alive",
+        "content-length": "507",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Wed, 09 Dec 2026 07:45:22 GMT",
+        "etag": "W/\"1fb-pGkHwIN1Ba38u05TYnMAdxR8Avo\"",
+        "keep-alive": "timeout=5",
+        "x-powered-by": "Express"
+      },
+      "body": "{\"answer\":\"Full-time employees receive 24 days of paid annual leave per calendar year [Leave Policy, Annual Leave]. Up to 5 unused days can be carried over, but they must be used by 31 March or they expire [Leave Policy, Annual Leave].\",\"citations\":[{\"docId\":\"hr-leave-policy\",\"title\":\"Leave Policy\",\"section\":\"Annual Leave\",\"sectionNo\":\"\",\"label\":\"Leave Policy, Annual Leave\"}],\"status\":\"answered\",\"requestId\":\"9a3d3d41-9165-4eca-9bdf-afc5b16d52ba\",\"trace\":[\"route\",\"retrieve\",\"grade\",\"generate\",\"verify\"]}",
+      "time": 3584,
+      "size": 507,
+      "cookies": []
+    }
+  },
+  {
+    "id": "1796802376253",
+    "timestamp": 1796802376253,
+    "request": {
+      "id": "1796802372027",
+      "name": "New Request",
+      "method": "POST",
+      "url": "http://localhost:8000/ask",
+      "params": [],
+      "headers": [
+        {
+          "key": "Accept",
+          "value": "application/json",
+          "enabled": true
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "enabled": true
+        },
+        {
+          "key": "X-API-Key",
+          "value": "finance_key",
+          "enabled": true
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{ \"question\": \"How long must financial records be kept?\" }"
+      },
+      "auth": {
+        "type": "none"
+      },
+      "inheritAuth": true
+    },
+    "response": {
+      "status": 200,
+      "statusText": "OK",
+      "headers": {
+        "connection": "keep-alive",
+        "content-length": "446",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Wed, 09 Dec 2026 07:46:16 GMT",
+        "etag": "W/\"1be-wWgYX5Ll+36SCX9CDQkD2fjtogU\"",
+        "keep-alive": "timeout=5",
+        "x-powered-by": "Express"
+      },
+      "body": "{\"answer\":\"Financial records, including invoices and approvals, must be kept for 7 years [Internal Audit Checklist, Record Retention].\",\"citations\":[{\"docId\":\"finance-audit-checklist\",\"title\":\"Internal Audit Checklist\",\"section\":\"Record Retention\",\"sectionNo\":\"\",\"label\":\"Internal Audit Checklist, Record Retention\"}],\"status\":\"answered\",\"requestId\":\"dcc8c438-4dc0-437c-8493-45c61c26bc32\",\"trace\":[\"route\",\"retrieve\",\"grade\",\"generate\",\"verify\"]}",
+      "time": 4224,
+      "size": 446,
+      "cookies": []
+    }
+  },
+  {
+    "id": "1796802429895",
+    "timestamp": 1796802429895,
+    "request": {
+      "id": "1796802426430",
+      "name": "New Request",
+      "method": "POST",
+      "url": "http://localhost:8000/ask",
+      "params": [],
+      "headers": [
+        {
+          "key": "Accept",
+          "value": "application/json",
+          "enabled": true
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "enabled": true
+        },
+        {
+          "key": "X-API-Key",
+          "value": "general_key",
+          "enabled": true
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{ \"question\": \"What are the office hours?\" }"
+      },
+      "auth": {
+        "type": "none"
+      },
+      "inheritAuth": true
+    },
+    "response": {
+      "status": 200,
+      "statusText": "OK",
+      "headers": {
+        "connection": "keep-alive",
+        "content-length": "527",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Wed, 09 Dec 2026 07:47:09 GMT",
+        "etag": "W/\"20f-r8DiteKGxUOigS9+ZjfJBHGFTqE\"",
+        "keep-alive": "timeout=5",
+        "x-powered-by": "Express"
+      },
+      "body": "{\"answer\":\"The office is open from 9:30 to 18:00, Monday to Friday, with core collaboration hours from 11:00 to 16:00 when everyone should be reachable. [Office Hours and Holiday List 2026, Office Hours]\",\"citations\":[{\"docId\":\"all-office-holiday-list\",\"title\":\"Office Hours and Holiday List 2026\",\"section\":\"Office Hours\",\"sectionNo\":\"\",\"label\":\"Office Hours and Holiday List 2026, Office Hours\"}],\"status\":\"answered\",\"requestId\":\"839d2e2e-d67e-4276-bdbe-72a9cb20bfde\",\"trace\":[\"route\",\"retrieve\",\"grade\",\"generate\",\"verify\"]}",
+      "time": 3461,
+      "size": 527,
+      "cookies": []
+    }
+  }
+]

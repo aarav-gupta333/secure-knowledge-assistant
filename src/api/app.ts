@@ -1,10 +1,3 @@
-/**
- * Express surface.
- *
- * POST /ask is the company-app entry point. The caller's team is resolved from
- * the X-API-Key header and injected into the graph; it can never be supplied in
- * the request body.
- */
 import express, { type NextFunction, type Request, type Response } from "express";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
@@ -16,7 +9,7 @@ import { I_DONT_KNOW } from "../core/constants.js";
 import { listDocuments } from "../retrieval/retriever.js";
 import type { Identity } from "../core/types.js";
 
-/** Note: there is deliberately no `team` field. Team comes from the API key. */
+// no `team` field. The team comes from the API key, never from the request.
 const AskRequest = z.object({
   question: z.string().min(1).max(1000),
 });
@@ -27,10 +20,6 @@ declare module "express-serve-static-core" {
   }
 }
 
-/**
- * Applied to every protected route. Missing, invalid and revoked keys are
- * indistinguishable: all give 401 with the same body.
- */
 function requireIdentity(req: Request, res: Response, next: NextFunction): void {
   try {
     req.identity = resolveIdentity(req.header("x-api-key"));
@@ -49,7 +38,6 @@ export function createApp() {
   const app = express();
   app.use(express.json({ limit: "64kb" }));
 
-  /** Unauthenticated, and deliberately reveals nothing about the corpus. */
   app.get("/health", (_req, res) => {
     res.json({ status: "ok" });
   });
@@ -89,7 +77,6 @@ export function createApp() {
     }
   });
 
-  /** Same data as the MCP list_sources tool, for company apps. */
   app.get("/sources", requireIdentity, (req, res) => {
     const identity = req.identity!;
     const started = performance.now();
@@ -103,6 +90,11 @@ export function createApp() {
 
   // Never leak a stack trace or an internal path to the caller.
   app.use((error: Error, _req: Request, res: Response, _next: NextFunction) => {
+    if (error instanceof SyntaxError && "body" in error) {
+      res.status(400).json({ detail: "invalid JSON" });
+      return;
+    }
+    // never leak a stack trace or an internal path to the caller
     console.error("[api]", error.message);
     res.status(500).json({ detail: "internal error" });
   });
